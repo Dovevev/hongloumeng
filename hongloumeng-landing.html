@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>红楼梦 - 中国古典文学巅峰之作</title>
+    <link rel="stylesheet" href="styles-shared.css">
+    <style>
+        .hero { padding-top: 180px; padding-bottom: 100px; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .hero-content { max-width: 560px; }
+        .hero-quote {
+            margin-top: 40px;
+            padding-left: 20px;
+            border-left: 3px solid rgba(160, 90, 60, 0.42);
+            font-family: var(--font-serif);
+            font-style: italic;
+            color: var(--color-text-secondary);
+        }
+        .hero-eyebrow {
+            font-family: var(--font-serif);
+            font-size: 0.95rem;
+            letter-spacing: 0.34em;
+            color: var(--color-primary);
+            opacity: .8;
+            margin-bottom: 18px;
+            display: block;
+        }
+        .hero-title {
+            position: relative;
+            display: inline-block;
+        }
+        .hero-title::after {
+            content: '';
+            position: absolute;
+            left: -6px; bottom: 6px;
+            right: 40%;
+            height: 12px;
+            background: rgba(160, 90, 60, 0.13);
+            border-radius: 2px;
+            z-index: -1;
+        }
+        /* 首页板块半透明托底（水洗上叠加） */
+        .paper-band {
+            background: linear-gradient(180deg, rgba(253, 250, 242, 0.42), rgba(253, 250, 242, 0.12));
+            border-top: 1px solid rgba(74, 58, 48, 0.07);
+            border-bottom: 1px solid rgba(74, 58, 48, 0.07);
+        }
+        @media (max-width: 900px) {
+            .hero { grid-template-columns: 1fr; text-align: center; padding-top: 120px; }
+            .hero-content { margin: 0 auto; }
+            .hero-quote { border-left: none; border-top: 3px solid rgba(160, 90, 60, 0.42); padding-left: 0; padding-top: 20px; }
+        }
+    </style>
+</head>
+<body class="bg-gradient-full theme-cinnabar">
+
+    <header id="main-header"><div class="container"><nav>
+        <a href="hongloumeng-landing.html" class="logo">紅樓夢</a>
+        <div class="nav-links">
+            <a href="page-overview.html">概述</a><a href="page-characters.html">人物</a><a href="page-artistry.html">艺术成就</a><a href="page-impact.html">文化影响</a>
+            <a href="page-poetry.html">诗词赏析</a><a href="page-garden.html">大观园</a><a href="page-versions.html">版本研究</a><a href="page-food.html">红楼美食</a><a href="page-redology.html">红学入门</a>
+        </div>
+        <a href="page-overview.html" class="btn btn-primary" style="padding:10px 24px;font-size:0.9rem;">开始阅读</a>
+    </nav></div></header>
+
+    <!-- Hero -->
+    <section class="hero container">
+        <div class="hero-content">
+            <span class="badge">中国古典四大名著之首</span>
+            <span class="hero-eyebrow serif">曹雪芹 · 乾隆年间</span>
+            <h1 class="serif hero-title">满纸荒唐言<br>一把辛酸泪</h1>
+            <p>《红楼梦》不仅是一部文学巨著，更是一部百科全书式的社会历史画卷。它以贾宝玉、林黛玉、薛宝钗的爱情婚姻悲剧为主线，描绘了封建大家族的兴衰荣辱与闺阁佳人的百态人生。</p>
+            <div style="margin-top:40px;">
+                <a href="page-overview.html" class="btn btn-primary">探索红楼世界</a>
+                <a href="page-characters.html" class="btn btn-outline">了解人物</a>
+            </div>
+            <div class="hero-quote">
+                "都云作者痴，谁解其中味？"<br>
+                <span style="font-size:0.875rem;opacity:0.75;">—— 曹雪芹 《红楼梦·第一回》</span>
+            </div>
+        </div>
+        <div class="hero-visual-cn">
+            <!--  替换图片：将下方 src 改为你自己的图片路径 -->
+            <img src="images/hero-main.jpg" alt="红楼梦主视觉">
+            <div class="hero-book">石頭記</div>
+        </div>
+    </section>
+
+    <!-- 诗词滚动条 -->
+    <section style="padding:0;margin-top:-60px;position:relative;z-index:2;">
+        <div class="poem-ticker">
+            <div class="poem-ticker-track">
+                <span class="poem-ticker-item">花谢花飞花满天，红消香断有谁怜</span>
+                <span class="poem-ticker-item">·</span>
+                <span class="poem-ticker-item">假作真时真亦假，无为有处有还无</span>
+                <span class="poem-ticker-item">·</span>
+                <span class="poem-ticker-item">一个是阆苑仙葩，一个是美玉无瑕</span>
+                <span class="poem-ticker-item">·</span>
+                <span class="poem-ticker-item">世人都晓神仙好，惟有功名忘不了</span>
+                <span class="poem-ticker-item">·</span>
+                <span class="poem-ticker-item">寒塘渡鹤影，冷月葬花魂</span>
+                <span class="poem-ticker-item">·</span>
+                <span class="poem-ticker-item">质本洁来还洁去，强于污淖陷渠沟</span>
+                <span class="poem-ticker-item">·</span>
+                <span class="poem-ticker-item">机关算尽太聪明，反算了卿卿性命</span>
+                <span class="poem-ticker-item">·</span>
+                <span class="poem-ticker-item">好一似食尽鸟投林，落了片白茫茫大地真干净</span>
+                <span class="poem-ticker-item">·</span>
+                <!-- 重复以实现无缝滚动 -->
+                <span class="poem-ticker-item">花谢花飞花满天，红消香断有谁怜</span>
+                <span class="poem-ticker-item">·</span>
+                <span class="poem-ticker-item">假作真时真亦假，无为有处有还无</span>
+                <span class="poem-ticker-item">·</span>
+                <span class="poem-ticker-item">一个是阆苑仙葩，一个是美玉无瑕</span>
+                <span class="poem-ticker-item">·</span>
+                <span class="poem-ticker-item">世人都晓神仙好，惟有功名忘不了</span>
+                <span class="poem-ticker-item">·</span>
+                <span class="poem-ticker-item">寒塘渡鹤影，冷月葬花魂</span>
+                <span class="poem-ticker-item">·</span>
+                <span class="poem-ticker-item">质本洁来还洁去，强于污淖陷渠沟</span>
+                <span class="poem-ticker-item">·</span>
+                <span class="poem-ticker-item">机关算尽太聪明，反算了卿卿性命</span>
+                <span class="poem-ticker-item">·</span>
+                <span class="poem-ticker-item">好一似食尽鸟投林，落了片白茫茫大地真干净</span>
+                <span class="poem-ticker-item">·</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 九宫格导航 -->
+    <section class="section"><div class="container">
+        <div class="text-center" style="margin-bottom:40px;">
+            <h2 class="serif" style="font-size:2rem;">走进红楼世界</h2>
+            <p>九大主题篇章，全方位探索这部不朽经典</p>
+        </div>
+        <div class="grid-3">
+            <a href="page-overview.html" class="nav-card-cn"><div class="nav-card-art"><img src="images/nav-overview.jpg" alt="概述"></div><div class="nav-card-body"><div class="nav-preview-title">概述</div><div class="nav-preview-desc">四大家族兴衰、核心故事、版本结构</div></div></a>
+            <a href="page-characters.html" class="nav-card-cn"><div class="nav-card-art"><img src="images/nav-characters.jpg" alt="人物"></div><div class="nav-card-body"><div class="nav-preview-title">人物</div><div class="nav-preview-desc">金陵十二钗、核心角色、众生百态</div></div></a>
+            <a href="page-artistry.html" class="nav-card-cn"><div class="nav-card-art"><img src="images/nav-artistry.jpg" alt="艺术成就"></div><div class="nav-card-body"><div class="nav-preview-title">艺术成就</div><div class="nav-preview-desc">叙事结构、语言艺术与创作手法</div></div></a>
+            <a href="page-impact.html" class="nav-card-cn"><div class="nav-card-art"><img src="images/nav-impact.jpg" alt="文化影响"></div><div class="nav-card-body"><div class="nav-preview-title">文化影响</div><div class="nav-preview-desc">红学研究、艺术改编与世界传播</div></div></a>
+            <a href="page-poetry.html" class="nav-card-cn"><div class="nav-card-art"><img src="images/nav-poetry.jpg" alt="诗词赏析"></div><div class="nav-card-body"><div class="nav-preview-title">诗词赏析</div><div class="nav-preview-desc">葬花吟、好了歌、海棠诗社名篇</div></div></a>
+            <a href="page-garden.html" class="nav-card-cn"><div class="nav-card-art"><img src="images/nav-garden.jpg" alt="大观园"></div><div class="nav-card-body"><div class="nav-preview-title">大观园</div><div class="nav-preview-desc">园林布局、经典居所与空间隐喻</div></div></a>
+            <a href="page-versions.html" class="nav-card-cn"><div class="nav-card-art"><img src="images/nav-versions.jpg" alt="版本研究"></div><div class="nav-card-body"><div class="nav-preview-title">版本研究</div><div class="nav-preview-desc">脂评本、程高本与版本流变考证</div></div></a>
+            <a href="page-food.html" class="nav-card-cn"><div class="nav-card-art"><img src="images/nav-food.jpg" alt="红楼美食"></div><div class="nav-card-body"><div class="nav-preview-title">红楼美食</div><div class="nav-preview-desc">茄鲞、莲叶羹与清代贵族饮食文化</div></div></a>
+            <a href="page-redology.html" class="nav-card-cn"><div class="nav-card-art"><img src="images/nav-redology.jpg" alt="红学入门"></div><div class="nav-card-body"><div class="nav-preview-title">红学入门</div><div class="nav-preview-desc">学术流派、推荐书单与千古悬案</div></div></a>
+        </div>
+    </div></section>
+
+    <!-- 金陵十二钗速览 -->
+    <section class="section paper-band"><div class="container">
+        <div class="text-center" style="margin-bottom:20px;">
+            <h2 class="serif" style="font-size:1.8rem;">金陵十二钗</h2>
+            <p>点击任一角色，前往人物页了解详情</p>
+        </div>
+        <div class="twelve-grid">
+            <a href="char-daiyu.html" class="twelve-item" style="color:#4C6E68;"><span class="twelve-char" style="color:#4C6E68;">黛</span><div class="twelve-name">林黛玉</div><div class="twelve-title">潇湘妃子</div></a>
+            <a href="char-baochai.html" class="twelve-item" style="color:#8A6A38;"><span class="twelve-char" style="color:#8A6A38;">钗</span><div class="twelve-name">薛宝钗</div><div class="twelve-title">蘅芜君</div></a>
+            <a href="char-yuanchun.html" class="twelve-item" style="color:#8B5E7A;"><span class="twelve-char" style="color:#8B5E7A;">春</span><div class="twelve-name">贾元春</div><div class="twelve-title">贤德妃</div></a>
+            <a href="char-tanchun.html" class="twelve-item" style="color:#4A6E7A;"><span class="twelve-char" style="color:#4A6E7A;">探</span><div class="twelve-name">贾探春</div><div class="twelve-title">蕉下客</div></a>
+            <a href="char-xiangyun.html" class="twelve-item" style="color:#A0605A;"><span class="twelve-char" style="color:#A0605A;">云</span><div class="twelve-name">史湘云</div><div class="twelve-title">枕霞旧友</div></a>
+            <a href="char-miaoyu.html" class="twelve-item" style="color:#62705C;"><span class="twelve-char" style="color:#62705C;">妙</span><div class="twelve-name">妙玉</div><div class="twelve-title">栊翠庵</div></a>
+            <a href="char-yingchun.html" class="twelve-item" style="color:#96703E;"><span class="twelve-char" style="color:#96703E;">迎</span><div class="twelve-name">贾迎春</div><div class="twelve-title">菱洲</div></a>
+            <a href="char-xichun.html" class="twelve-item" style="color:#6E7480;"><span class="twelve-char" style="color:#6E7480;">惜</span><div class="twelve-name">贾惜春</div><div class="twelve-title">藕榭</div></a>
+            <a href="char-xifeng.html" class="twelve-item" style="color:#8E4A38;"><span class="twelve-char" style="color:#8E4A38;">凤</span><div class="twelve-name">王熙凤</div><div class="twelve-title">凤辣子</div></a>
+            <a href="char-qiaojie.html" class="twelve-item" style="color:#B07C8A;"><span class="twelve-char" style="color:#B07C8A;">巧</span><div class="twelve-name">贾巧姐</div><div class="twelve-title">大姐儿</div></a>
+            <a href="char-liwan.html" class="twelve-item" style="color:#7E6A52;"><span class="twelve-char" style="color:#7E6A52;">纨</span><div class="twelve-name">李纨</div><div class="twelve-title">稻香老农</div></a>
+            <a href="char-qinkeqing.html" class="twelve-item" style="color:#7A5E78;"><span class="twelve-char" style="color:#7A5E78;">卿</span><div class="twelve-name">秦可卿</div><div class="twelve-title">兼美</div></a>
+        </div>
+    </div></section>
+
+    <!-- 经典名句 -->
+    <section class="section"><div class="container">
+        <div class="text-center" style="margin-bottom:40px;">
+            <h2 class="serif" style="font-size:1.8rem;">红楼名句</h2>
+            <p>三百年不衰的文字力量</p>
+        </div>
+        <div class="grid-3">
+            <div class="famous-quote-card"><div class="fq-bg-char">梦</div><div class="fq-text serif">"假作真时真亦假，<br>无为有处有还无。"</div><div class="fq-source">太虚幻境石牌坊联语</div></div>
+            <div class="famous-quote-card"><div class="fq-bg-char">花</div><div class="fq-text serif">"侬今葬花人笑痴，<br>他年葬侬知是谁？"</div><div class="fq-source">林黛玉《葬花吟》</div></div>
+            <div class="famous-quote-card"><div class="fq-bg-char">空</div><div class="fq-text serif">"好一似食尽鸟投林，<br>落了片白茫茫大地真干净！"</div><div class="fq-source">《飞鸟各投林》红楼梦曲收尾</div></div>
+        </div>
+    </div></section>
+
+    <footer><div class="container"><div class="footer-grid">
+        <div class="footer-brand"><div class="logo" style="color:var(--color-text-on-dark);">紅樓夢</div><p>中国古典文学的巅峰之作，一部值得反复品读的人生之书。</p></div>
+        <div class="footer-col"><h4>内容</h4><a href="page-overview.html">概述</a><a href="page-characters.html">人物</a><a href="page-artistry.html">艺术成就</a><a href="page-impact.html">文化影响</a></div>
+        <div class="footer-col"><h4>探索</h4><a href="page-poetry.html">诗词赏析</a><a href="page-garden.html">大观园</a><a href="page-versions.html">版本研究</a><a href="page-food.html">红楼美食</a></div>
+        <div class="footer-col"><h4>更多</h4><a href="page-redology.html">红学入门</a><a href="#">关于本站</a><a href="#">联系我们</a><a href="#">隐私政策</a></div>
+    </div><div class="copyright">© 2024 红楼梦数字图书馆. 本网站仅为设计演示，非官方机构。</div></div></footer>
+    <script>window.addEventListener('scroll',()=>{document.getElementById('main-header').classList.toggle('scrolled',window.scrollY>20);});</script>
+    <script src="wash-scroll.js"></script>
+</body>
+</html>
