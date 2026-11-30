@@ -1,0 +1,1050 @@
+/* ============================================
+   红楼梦 - 水粉晕染设计系统
+   配色取自戴敦邦《红楼梦》工笔设色
+   宣纸米黄 · 赭石朱 · 墨褐 · 石绿
+   ============================================ */
+
+:root {
+    /* 主色系（低饱和 · 古雅） */
+    --color-deep: #4A3A30;       /* 深赭墨 - 标题/页脚 */
+    --color-mid: #A05A3C;        /* 赭石朱 - 主色 */
+    --color-soft: #C4A183;       /* 浅赭 - 过渡 */
+    --color-light: #E6D9C5;      /* 米黄 - 浅底 */
+    --color-pale: #F7F4EA;       /* 宣纸白 - 底色 */
+    --color-white: #FFFFFF;
+
+    /* 辅助色（画面中的青绿与朱砂） */
+    --color-jade: #5C6B62;
+    --color-jade-light: #8FA79B;
+    --color-teal: #669993;
+    --color-gold: #B39058;
+    --color-ink: #313945;
+    --color-cinnabar: #AC583F;
+
+    /* 功能色 */
+    --color-primary: var(--color-mid);
+    --color-primary-hover: #86472E;
+    --color-text-main: #3A2E26;
+    --color-text-secondary: #7A6A5C;
+    --color-text-on-dark: #F7F4EA;
+    --color-border: rgba(74, 58, 48, 0.14);
+
+    /* 字体 */
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-serif: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+
+    /* 圆角 & 阴影 */
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --shadow-card: 0 4px 24px rgba(74, 58, 48, 0.07);
+    --shadow-hover: 0 10px 40px rgba(74, 58, 48, 0.14);
+
+    /* 布局 */
+    --spacing-container: 1200px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: var(--font-sans);
+    color: var(--color-text-main);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    background-color: #EDE8DC;
+    position: relative;
+    /* 水粉晕染色 —— 取自荷花图：靛蓝 / 粉荷 / 青灰叶 / 暖赭 / 浅藕 */
+    --wash-1: 58, 74, 122;      /* 靛蓝底 */
+    --wash-2: 212, 160, 176;    /* 粉荷花 */
+    --wash-3: 106, 138, 122;    /* 青灰荷叶 */
+    --wash-4: 186, 148, 118;    /* 暖赭茎 */
+    --wash-5: 198, 178, 168;    /* 浅藕白 */
+    --wash-6: 72, 88, 130;      /* 深靛 */
+}
+
+/* ---------- 水粉晕染底层（多层叠加模拟颜料扩散） ---------- */
+body::before {
+    content: "";
+    position: fixed;
+    inset: -18%;
+    z-index: -2;
+    pointer-events: none;
+    background:
+        /* 靛蓝大面积铺底 */
+        radial-gradient(ellipse 70% 55% at 8% 4%,   rgba(var(--wash-1), .52), transparent 72%),
+        radial-gradient(ellipse 60% 50% at 92% 8%,  rgba(var(--wash-6), .42), transparent 68%),
+        radial-gradient(ellipse 55% 45% at 50% 95%, rgba(var(--wash-1), .38), transparent 70%),
+        /* 粉荷花瓣晕开 */
+        radial-gradient(ellipse 45% 40% at 25% 35%, rgba(var(--wash-2), .48), transparent 65%),
+        radial-gradient(ellipse 40% 35% at 78% 55%, rgba(var(--wash-2), .40), transparent 62%),
+        radial-gradient(ellipse 35% 30% at 55% 15%, rgba(var(--wash-2), .32), transparent 60%),
+        /* 青灰荷叶 */
+        radial-gradient(ellipse 50% 40% at 15% 72%, rgba(var(--wash-3), .44), transparent 68%),
+        radial-gradient(ellipse 45% 38% at 85% 82%, rgba(var(--wash-3), .38), transparent 65%),
+        /* 暖赭过渡 */
+        radial-gradient(ellipse 40% 35% at 42% 50%, rgba(var(--wash-4), .30), transparent 60%),
+        radial-gradient(ellipse 35% 30% at 68% 28%, rgba(var(--wash-4), .25), transparent 58%),
+        /* 浅藕提亮中心 */
+        radial-gradient(ellipse 55% 50% at 50% 45%, rgba(var(--wash-5), .35), transparent 65%),
+        /* 底色渐变 */
+        linear-gradient(172deg, #E8E2D4 0%, #F0EBE0 35%, #E4DDD0 65%, #ECE6DA 100%);
+    filter: blur(var(--wash-blur, 32px)) saturate(var(--wash-sat, 1.12)) hue-rotate(var(--wash-hue, 0deg));
+    transform: scale(var(--wash-scale, 1.12)) rotate(var(--wash-tilt, 0deg));
+    will-change: filter, transform;
+    transition: filter 0.3s ease-out, transform 0.3s ease-out;
+}
+
+/* ---------- 宣纸纤维颗粒 + 边缘暗角 ---------- */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: .75;
+    mix-blend-mode: multiply;
+    background-image:
+        radial-gradient(120% 90% at 50% 45%, rgba(255, 255, 255, 0) 52%, rgba(120, 96, 72, 0.16) 100%),
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.62' numOctaves='4' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='300' height='300' filter='url(%23g)' opacity='0.42'/></svg>");
+    background-size: 100% 100%, 300px 300px;
+}
+
+a { text-decoration: none; color: inherit; transition: all 0.25s ease; }
+ul { list-style: none; }
+
+/* --- 页面水洗主题（荷花图色系：靛蓝 / 粉荷 / 青灰叶） --- */
+.theme-cinnabar { --wash-1: 58, 74, 122;  --wash-2: 200, 130, 140; --wash-3: 106, 138, 122; --wash-4: 170, 120, 100; --wash-5: 190, 170, 158; --wash-6: 72, 88, 130; }
+.theme-jade     { --wash-1: 80, 110, 100; --wash-2: 180, 150, 160; --wash-3: 100, 140, 120; --wash-4: 160, 148, 128; --wash-5: 185, 175, 162; --wash-6: 60, 90, 82; }
+.theme-gold     { --wash-1: 70, 80, 110;  --wash-2: 210, 168, 140; --wash-3: 120, 130, 110; --wash-4: 190, 158, 110; --wash-5: 205, 188, 160; --wash-6: 55, 68, 98; }
+.theme-ink      { --wash-1: 50, 60, 90;   --wash-2: 160, 140, 150; --wash-3: 90, 110, 108;  --wash-4: 140, 138, 130; --wash-5: 175, 172, 165; --wash-6: 42, 52, 78; }
+.theme-lotus    { --wash-1: 68, 78, 118;  --wash-2: 218, 155, 168; --wash-3: 110, 135, 125; --wash-4: 185, 145, 135; --wash-5: 200, 182, 172; --wash-6: 58, 68, 105; }
+.theme-teal     { --wash-1: 55, 85, 105;  --wash-2: 190, 158, 165; --wash-3: 95, 145, 130;  --wash-4: 155, 150, 130; --wash-5: 180, 178, 165; --wash-6: 45, 72, 92; }
+.theme-sepia    { --wash-1: 65, 72, 100;  --wash-2: 195, 155, 145; --wash-3: 115, 125, 108; --wash-4: 175, 148, 118; --wash-5: 195, 182, 162; --wash-6: 52, 60, 88; }
+.theme-amber    { --wash-1: 62, 70, 105;  --wash-2: 215, 162, 138; --wash-3: 108, 132, 115; --wash-4: 195, 155, 108; --wash-5: 210, 192, 165; --wash-6: 50, 58, 92; }
+.theme-slate    { --wash-1: 55, 65, 95;   --wash-2: 175, 150, 158; --wash-3: 100, 118, 118; --wash-4: 155, 152, 142; --wash-5: 180, 178, 170; --wash-6: 45, 55, 82; }
+
+/* --- 背景工具类（保持兼容，统一走水粉底） --- */
+.bg-gradient-full,
+.bg-gradient-subtle,
+.bg-gradient-warm,
+.bg-gradient-deep {
+    background-color: transparent;
+}
+
+/* --- 半透明宣纸带（水洗上叠加的浅色分区） --- */
+.paper-band {
+    background: linear-gradient(180deg, rgba(253, 250, 242, 0.46), rgba(253, 250, 242, 0.16));
+    border-top: 1px solid rgba(74, 58, 48, 0.07);
+    border-bottom: 1px solid rgba(74, 58, 48, 0.07);
+}
+
+/* --- Layout --- */
+.container {
+    max-width: var(--spacing-container);
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.section { padding: 100px 0; }
+
+/* --- Typography --- */
+h1, h2, h3, h4 { font-weight: 700; letter-spacing: -0.02em; color: var(--color-text-main); }
+h1 { font-size: 3.5rem; line-height: 1.15; margin-bottom: 24px; }
+h2 { font-size: 2.5rem; margin-bottom: 16px; }
+h3 { font-size: 1.35rem; margin-bottom: 12px; }
+p { color: var(--color-text-secondary); font-size: 1.125rem; }
+
+.serif { font-family: var(--font-serif); }
+.text-center { text-align: center; }
+.text-on-dark { color: var(--color-text-on-dark); }
+.text-on-dark p { color: rgba(253, 245, 240, 0.8); }
+
+.badge {
+    display: inline-block;
+    padding: 6px 18px;
+    background: rgba(160, 90, 60, 0.10);
+    color: var(--color-primary);
+    border: 1px solid rgba(160, 90, 60, 0.20);
+    border-radius: 100px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 24px;
+    letter-spacing: 0.02em;
+}
+.badge-light {
+    background: rgba(255, 253, 246, 0.70);
+    color: var(--color-text-secondary);
+    border-color: rgba(74, 58, 48, 0.18);
+    backdrop-filter: blur(4px);
+}
+
+/* --- Buttons --- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 36px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    border: none;
+}
+.btn-primary {
+    background-color: var(--color-primary);
+    color: #FBF7EE;
+    box-shadow: 0 4px 16px rgba(134, 71, 46, 0.28);
+}
+.btn-primary:hover {
+    background-color: var(--color-primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(134, 71, 46, 0.34);
+}
+.btn-outline {
+    border: 2px solid rgba(74, 58, 48, 0.22);
+    color: var(--color-text-main);
+    background: rgba(255, 253, 246, 0.55);
+    margin-left: 16px;
+}
+.btn-outline:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    background: rgba(255, 253, 246, 0.85);
+}
+.btn-white {
+    background: rgba(255, 253, 246, 0.92);
+    color: var(--color-deep);
+    box-shadow: 0 4px 16px rgba(74, 58, 48, 0.12);
+}
+.btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(74, 58, 48, 0.18); }
+
+/* --- Header / Nav --- */
+header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    transition: all 0.3s ease;
+}
+header.scrolled {
+    background: rgba(247, 244, 234, 0.90);
+    backdrop-filter: blur(14px) saturate(1.05);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: 0 2px 18px rgba(74, 58, 48, 0.06);
+}
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 72px;
+}
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--color-deep);
+    font-family: var(--font-serif);
+    letter-spacing: 0.05em;
+}
+.nav-links { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
+.nav-links a {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    position: relative;
+    white-space: nowrap;
+}
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--color-primary);
+    background: rgba(160, 90, 60, 0.08);
+}
+.nav-links a.active::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 2px;
+    background: var(--color-primary);
+    border-radius: 1px;
+}
+
+/* --- Cards（宣纸卡片） --- */
+.card {
+    background: rgba(253, 250, 242, 0.74);
+    backdrop-filter: blur(10px) saturate(1.02);
+    padding: 40px;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(74, 58, 48, 0.13);
+    box-shadow: 0 2px 16px rgba(74, 58, 48, 0.045);
+    transition: all 0.3s ease;
+}
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+    border-color: rgba(160, 90, 60, 0.26);
+    background: rgba(255, 253, 247, 0.95);
+}
+.icon-box {
+    width: 52px; height: 52px;
+    background: linear-gradient(135deg, rgba(160, 90, 60, 0.12), rgba(196, 161, 131, 0.10));
+    border: 1px solid rgba(160, 90, 60, 0.14);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 24px;
+}
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; margin-top: 60px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 60px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 60px; }
+
+/* ============================================
+   人物卡片 · 一人一色
+   每张卡由 --acc / --acc-deep / --acc-soft 驱动
+   ============================================ */
+.char-card {
+    --acc: var(--color-mid);
+    --acc-deep: var(--color-deep);
+    --acc-soft: var(--color-soft);
+    --acc-tint: 160, 90, 60;
+    background:
+        radial-gradient(120% 70% at 50% 0%, rgba(var(--acc-tint), 0.14), rgba(var(--acc-tint), 0) 62%),
+        linear-gradient(180deg, rgba(253, 250, 242, 0.92), rgba(253, 250, 242, 0.80));
+    backdrop-filter: blur(10px);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid rgba(var(--acc-tint), 0.20);
+    box-shadow: 0 2px 14px rgba(74, 58, 48, 0.05);
+    transition: all 0.35s ease;
+    position: relative;
+}
+.char-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--acc-deep), var(--acc), var(--acc-soft));
+    z-index: 4;
+}
+.char-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(var(--acc-tint), 0.45);
+    box-shadow: 0 14px 40px rgba(var(--acc-tint), 0.22);
+}
+.char-avatar {
+    height: 220px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-serif);
+    font-size: 4.5rem;
+    position: relative;
+    overflow: hidden;
+}
+.char-avatar::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 60px;
+    background: linear-gradient(to top, rgba(253, 250, 242, 0.92), transparent);
+}
+.char-info { padding: 28px; }
+.char-name {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--acc-deep);
+}
+.char-title {
+    font-size: 0.875rem;
+    color: var(--acc);
+    margin-bottom: 14px;
+    display: block;
+    font-weight: 500;
+}
+.char-desc { font-size: 0.925rem; color: var(--color-text-secondary); line-height: 1.65; }
+
+/* —— 贾宝玉：怡红公子 · 朱砂绛红 —— */
+.char-baoyu   { --acc: #AC583F; --acc-deep: #6B2E24; --acc-soft: #C98A70; --acc-tint: 172, 88, 63; }
+/* —— 林黛玉：潇湘妃子 · 石青翠竹 —— */
+.char-daiyu   { --acc: #669993; --acc-deep: #35544E; --acc-soft: #9DBDB4; --acc-tint: 102, 153, 147; }
+/* —— 薛宝钗：蘅芜君 · 藤黄赭金 —— */
+.char-baochai { --acc: #B39058; --acc-deep: #6B5330; --acc-soft: #D6BC8C; --acc-tint: 179, 144, 88; }
+/* —— 王熙凤：凤辣子 · 墨蓝檀紫 —— */
+.char-xifeng  { --acc: #5A6478; --acc-deep: #2C3242; --acc-soft: #98A2B4; --acc-tint: 90, 100, 120; }
+
+/* --- Quote Block --- */
+.quote-block {
+    background: rgba(255, 253, 246, 0.84);
+    backdrop-filter: blur(10px);
+    padding: 48px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    text-align: center;
+    border: 1px solid rgba(74, 58, 48, 0.14);
+    position: relative;
+}
+.quote-block::before {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(160, 90, 60, 0.14);
+    border-radius: calc(var(--radius-lg) - 8px);
+    pointer-events: none;
+}
+.quote-text {
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    line-height: 2;
+    color: var(--color-deep);
+}
+.quote-source {
+    margin-top: 20px;
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+}
+
+/* --- Page Hero (Sub Pages) --- */
+.page-hero {
+    padding: 180px 0 100px;
+    text-align: center;
+}
+.page-hero h1 { margin-bottom: 20px; }
+.page-hero p { max-width: 680px; margin: 0 auto; font-size: 1.25rem; }
+
+/* --- Footer（深赭墨 · 绢本托底） --- */
+footer {
+    background: linear-gradient(180deg, #4A3A30 0%, #3A2E26 100%);
+    color: var(--color-text-on-dark);
+    padding: 80px 0 40px;
+    position: relative;
+}
+footer::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: .16;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='260' height='260' filter='url(%23f)' opacity='0.5'/></svg>");
+    background-size: 260px 260px;
+    pointer-events: none;
+}
+.footer-grid, footer .copyright { position: relative; z-index: 1; }
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+}
+.footer-brand p { color: rgba(247, 244, 234, 0.62); margin-top: 16px; max-width: 300px; font-size: 0.95rem; }
+.footer-col h4 { color: var(--color-text-on-dark); margin-bottom: 24px; font-size: 1rem; font-weight: 600; }
+.footer-col a { display: block; color: rgba(247, 244, 234, 0.55); margin-bottom: 12px; font-size: 0.9rem; }
+.footer-col a:hover { color: #E6D9C5; }
+.copyright {
+    border-top: 1px solid rgba(247, 244, 234, 0.12);
+    padding-top: 40px;
+    text-align: center;
+    color: rgba(247, 244, 234, 0.38);
+    font-size: 0.85rem;
+}
+
+/* --- Back to Home Link --- */
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 32px;
+    padding: 8px 0;
+}
+.back-link:hover { color: var(--color-primary); }
+.back-link::before { content: '←'; font-size: 1.1rem; }
+
+/* ============================================
+   国风装饰组件（画作装裱质感）
+   ============================================ */
+
+/* --- Hero 视觉区（绢本装裱） --- */
+.hero-visual-cn {
+    border-radius: 4px;
+    height: 500px;
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+        0 2px 0 rgba(255, 253, 246, 0.9) inset,
+        0 18px 50px rgba(74, 58, 48, 0.22);
+    border: 10px solid #FBF7EC;
+    outline: 1px solid rgba(74, 58, 48, 0.18);
+    background: #EFE7D6;
+}
+.hero-visual-cn svg,
+.hero-visual-cn img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+/* 画题签条 */
+.hero-book {
+    position: absolute;
+    left: 18px;
+    bottom: 18px;
+    top: auto;
+    transform: none;
+    width: auto;
+    height: auto;
+    padding: 16px 10px;
+    background: rgba(58, 46, 38, 0.88);
+    color: #F3EAD6;
+    border-radius: 3px;
+    box-shadow: 0 6px 20px rgba(40, 30, 24, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    writing-mode: vertical-rl;
+    letter-spacing: 0.22em;
+    z-index: 3;
+    border: 1px solid rgba(243, 234, 214, 0.28);
+}
+
+/* --- Section Banner（画作横幅） --- */
+.section-banner-cn {
+    width: 100%;
+    height: 260px;
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 60px;
+    border: 8px solid #FBF7EC;
+    outline: 1px solid rgba(74, 58, 48, 0.16);
+    box-shadow: 0 14px 40px rgba(74, 58, 48, 0.16);
+    background: #EFE7D6;
+}
+.section-banner-cn svg,
+.section-banner-cn img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.banner-text-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    padding: 0 60px;
+    z-index: 2;
+    background: linear-gradient(90deg, rgba(40, 30, 24, 0.62) 0%, rgba(40, 30, 24, 0.18) 55%, rgba(40, 30, 24, 0) 100%);
+}
+.banner-text-overlay .serif {
+    color: #FBF6E9;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.5;
+    text-shadow: 0 2px 18px rgba(30, 20, 14, 0.55);
+}
+
+/* --- 角色头像 (SVG 意境图) --- */
+.char-avatar-cn {
+    height: 220px;
+    position: relative;
+    overflow: hidden;
+}
+.char-avatar-cn svg,
+.char-avatar-cn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.char-avatar-cn::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 50px;
+    background: linear-gradient(to top, rgba(253, 250, 242, 0.95), transparent);
+    pointer-events: none;
+}
+
+/* --- 卡片顶部装饰条 --- */
+.card-deco {
+    background: rgba(253, 250, 242, 0.78);
+    backdrop-filter: blur(10px);
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(74, 58, 48, 0.13);
+    box-shadow: 0 2px 14px rgba(74, 58, 48, 0.05);
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+.card-deco:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+    background: rgba(255, 253, 247, 0.95);
+    border-color: rgba(160, 90, 60, 0.24);
+}
+.card-deco-bar {
+    height: 6px;
+    width: 100%;
+}
+.card-deco .card-body { padding: 28px; }
+
+/* 装饰条配色（取自画作设色） */
+.deco-plum   { background: linear-gradient(90deg, #6B2E24, #AC583F, #C98A70); }
+.deco-bamboo { background: linear-gradient(90deg, #35544E, #5C6B62, #9DBDB4); }
+.deco-gold   { background: linear-gradient(90deg, #6B5330, #B39058, #D6BC8C); }
+.deco-ink    { background: linear-gradient(90deg, #2C3242, #5A6478, #98A2B4); }
+.deco-lotus  { background: linear-gradient(90deg, #7A4854, #B07C8A, #D2B6BE); }
+.deco-cloud  { background: linear-gradient(90deg, #3E5F6B, #6A8E9B, #A9C3CC); }
+
+/* --- 导航预览卡 --- */
+.nav-card-cn {
+    background: rgba(253, 250, 242, 0.78);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(74, 58, 48, 0.14);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    display: block;
+    box-shadow: 0 2px 14px rgba(74, 58, 48, 0.05);
+}
+.nav-card-cn:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+    background: rgba(255, 253, 247, 0.96);
+    border-color: rgba(160, 90, 60, 0.30);
+}
+.nav-card-cn .nav-card-art {
+    height: 140px;
+    position: relative;
+    overflow: hidden;
+}
+.nav-card-cn .nav-card-art::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(74, 58, 48, 0.06), rgba(74, 58, 48, 0.16));
+    pointer-events: none;
+}
+.nav-card-cn .nav-card-art svg,
+.nav-card-cn .nav-card-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+.nav-card-cn:hover .nav-card-art img { transform: scale(1.06); }
+.nav-card-cn .nav-card-body {
+    padding: 24px 20px;
+    text-align: center;
+}
+.nav-preview-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-text-main);
+    margin-bottom: 8px;
+}
+.nav-preview-desc {
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+    line-height: 1.5;
+}
+
+/* --- 引用区配图（小画装裱） --- */
+.quote-art {
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+    border: 8px solid #FBF7EC;
+    outline: 1px solid rgba(74, 58, 48, 0.16);
+    box-shadow: 0 12px 36px rgba(74, 58, 48, 0.16);
+}
+.quote-art svg,
+.quote-art img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+/* ============================================
+   首页专属组件
+   ============================================ */
+
+/* 诗词滚动条 */
+.poem-ticker {
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 20px 0;
+    position: relative;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 10%, #000 90%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 10%, #000 90%, transparent 100%);
+}
+.poem-ticker::before, .poem-ticker::after { content: none; }
+.poem-ticker-track {
+    display: inline-flex;
+    gap: 60px;
+    animation: ticker 40s linear infinite;
+}
+.poem-ticker-item {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    color: rgba(122, 106, 92, 0.85);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+@keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+/* 十二钗速览横排 */
+.twelve-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 16px;
+    margin-top: 40px;
+}
+.twelve-item {
+    text-align: center;
+    padding: 20px 8px;
+    border-radius: var(--radius-md);
+    background: rgba(253, 250, 242, 0.70);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(74, 58, 48, 0.13);
+    box-shadow: 0 2px 12px rgba(74, 58, 48, 0.04);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+}
+.twelve-item::after {
+    content: '';
+    position: absolute;
+    left: 50%; bottom: 6px;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    border-radius: 1px;
+    background: currentColor;
+    opacity: .5;
+    transition: width .3s ease;
+}
+.twelve-item:hover::after { width: 26px; }
+.twelve-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(74, 58, 48, 0.14);
+    background: rgba(255, 253, 247, 0.96);
+    border-color: rgba(160, 90, 60, 0.26);
+}
+.twelve-char {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    display: block;
+}
+.twelve-name { font-size: 0.85rem; font-weight: 600; color: var(--color-text-main); }
+.twelve-title { font-size: 0.7rem; color: var(--color-text-secondary); margin-top: 4px; }
+
+/* 名句卡片 */
+.famous-quote-card {
+    background: rgba(255, 253, 246, 0.76);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(74, 58, 48, 0.14);
+    border-radius: var(--radius-md);
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 14px rgba(74, 58, 48, 0.05);
+}
+.famous-quote-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+    border-color: rgba(160, 90, 60, 0.24);
+}
+.famous-quote-card .fq-text {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: var(--color-deep);
+    position: relative;
+    z-index: 1;
+}
+.famous-quote-card .fq-source {
+    margin-top: 12px;
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+    position: relative;
+    z-index: 1;
+}
+.famous-quote-card .fq-bg-char {
+    position: absolute;
+    right: -10px;
+    bottom: -20px;
+    font-family: var(--font-serif);
+    font-size: 8rem;
+    font-weight: 900;
+    color: var(--color-primary);
+    opacity: 0.05;
+    line-height: 1;
+    pointer-events: none;
+}
+
+/* 时间线 */
+.timeline { position: relative; padding-left: 40px; margin-top: 40px; }
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 15px; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--color-mid), var(--color-soft), var(--color-light));
+}
+.timeline-item { position: relative; margin-bottom: 40px; }
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -33px; top: 6px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--color-mid);
+    border: 3px solid rgba(251, 247, 236, 0.95);
+}
+.timeline-year {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-deep);
+    margin-bottom: 8px;
+}
+.timeline-desc { color: var(--color-text-secondary); font-size: 1rem; line-height: 1.6; }
+
+/* 美食卡 */
+.food-card {
+    background: rgba(253, 250, 242, 0.78);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(74, 58, 48, 0.13);
+    border-radius: var(--radius-md);
+    padding: 32px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 2px 14px rgba(74, 58, 48, 0.05);
+}
+.food-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+    background: rgba(255, 253, 247, 0.96);
+    border-color: rgba(179, 144, 88, 0.34);
+}
+.food-icon {
+    font-size: 2.5rem;
+    margin-bottom: 16px;
+    display: block;
+}
+/* 菜名印章（替代原表情图标） */
+.food-seal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px; height: 44px;
+    margin-bottom: 18px;
+    border-radius: 4px;
+    background: #A0503A;
+    color: #FBF3E4;
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    box-shadow: 0 3px 10px rgba(160, 80, 58, 0.28);
+    position: relative;
+}
+.food-seal::after {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border: 1px solid rgba(251, 243, 228, 0.42);
+    border-radius: 2px;
+}
+.food-name { font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; color: var(--color-deep); }
+.food-origin { font-size: 0.8rem; color: var(--color-gold); margin-bottom: 12px; display: block; font-weight: 500; }
+.food-desc { font-size: 0.925rem; color: var(--color-text-secondary); line-height: 1.6; }
+
+/* Grid 5 & 6 */
+.grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; margin-top: 40px; }
+.grid-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-top: 40px; }
+
+/* --- Responsive --- */
+@media (max-width: 900px) {
+    h1 { font-size: 2.5rem; }
+    h2 { font-size: 2rem; }
+    .grid-2, .grid-3, .grid-4, .grid-5, .grid-6 { grid-template-columns: 1fr; }
+    .twelve-grid { grid-template-columns: repeat(3, 1fr); }
+    .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+    .page-hero { padding: 140px 0 60px; }
+    .nav-links { display: none; }
+    .hero-visual-cn { height: 350px; }
+    .section-banner-cn { height: 180px; }
+    .banner-text-overlay .serif { font-size: 1.3rem; }
+}
+@media (min-width: 901px) and (max-width: 1100px) {
+    .twelve-grid { grid-template-columns: repeat(4, 1fr); }
+    .grid-5 { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ============================================
+   人物详情页
+   ============================================ */
+.char-hero {
+    padding: 150px 0 70px;
+}
+.char-hero-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 64px;
+    align-items: center;
+}
+.char-portrait {
+    position: relative;
+    border: 12px solid #FBF7EC;
+    outline: 1px solid rgba(74, 58, 48, 0.18);
+    box-shadow: 0 20px 55px rgba(74, 58, 48, 0.22);
+    background: #EFE7D6;
+    overflow: hidden;
+    aspect-ratio: 3 / 4;
+}
+.char-portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.char-portrait .portrait-seal {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    width: 46px;
+    height: 46px;
+    background: #A0503A;
+    color: #FBF3E4;
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 3px;
+    box-shadow: 0 4px 14px rgba(60, 30, 20, 0.35);
+}
+.char-hero-text .badge { margin-bottom: 16px; }
+.char-name-big {
+    font-family: var(--font-serif);
+    font-size: 4rem;
+    line-height: 1.1;
+    margin-bottom: 10px;
+    letter-spacing: 0.04em;
+    color: var(--color-deep);
+}
+.char-alias {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    letter-spacing: 0.22em;
+    color: var(--color-primary);
+    margin-bottom: 26px;
+}
+.char-lead {
+    font-size: 1.1rem;
+    line-height: 1.95;
+    color: var(--color-text-secondary);
+    margin-bottom: 34px;
+    max-width: 620px;
+}
+.char-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    max-width: 620px;
+}
+.fact {
+    background: rgba(253, 250, 242, 0.72);
+    border: 1px solid rgba(74, 58, 48, 0.13);
+    border-left: 3px solid var(--color-primary);
+    border-radius: 6px;
+    padding: 12px 16px;
+}
+.fact-k {
+    display: block;
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+    color: var(--color-text-secondary);
+    opacity: .85;
+    margin-bottom: 3px;
+}
+.fact-v {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    color: var(--color-deep);
+    font-weight: 600;
+}
+/* 情节时间线复用 .timeline，仅调间距 */
+.scene-timeline .timeline-year { font-size: 1.2rem; }
+/* 人物关系标签 */
+.rel-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 26px;
+}
+.rel-tag {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 9px 16px;
+    border-radius: 100px;
+    background: rgba(253, 250, 242, 0.78);
+    border: 1px solid rgba(74, 58, 48, 0.15);
+    font-size: 0.9rem;
+    color: var(--color-text-main);
+    transition: all .25s ease;
+}
+.rel-tag:hover {
+    border-color: var(--color-primary);
+    background: rgba(255, 253, 247, 0.95);
+    transform: translateY(-2px);
+}
+.rel-tag em {
+    font-style: normal;
+    font-size: 0.75rem;
+    color: var(--color-primary);
+    letter-spacing: 0.08em;
+}
+/* 上一人 / 下一人 */
+.char-pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 50px 0 20px;
+    border-top: 1px solid rgba(74, 58, 48, 0.12);
+    margin-top: 20px;
+}
+.char-pager a {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    color: var(--color-text-secondary);
+    padding: 10px 0;
+}
+.char-pager a:hover { color: var(--color-primary); }
+.char-pager a span { font-size: .8rem; letter-spacing: .12em; display: block; opacity: .7; }
+
+@media (max-width: 900px) {
+    .char-hero { padding: 120px 0 40px; }
+    .char-hero-grid { grid-template-columns: 1fr; gap: 34px; }
+    .char-portrait { max-width: 340px; margin: 0 auto; }
+    .char-name-big { font-size: 2.6rem; }
+    .char-facts { grid-template-columns: 1fr; }
+}
